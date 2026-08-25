@@ -5,7 +5,7 @@ import { Calendar, Tag, ArrowRight } from "lucide-react";
 const posts = [
   {
     id: "b1",
-    image: "/blog_student.png",
+    image: "/blog_student_v2.png",
     category: "AI Learning",
     date: "Aug 14, 2026",
     title: "How AI Tutors Are Replacing Rote Learning in African Schools",
@@ -14,7 +14,7 @@ const posts = [
   },
   {
     id: "b2",
-    image: "/blog_teacher.png",
+    image: "/blog_teacher_v2.png",
     category: "Educator Insights",
     date: "Aug 8, 2026",
     title: "Teachers Are Now Using Real-Time Data to Intervene Before Students Fail",
@@ -23,7 +23,7 @@ const posts = [
   },
   {
     id: "b3",
-    image: "/blog_exam.png",
+    image: "/blog_exam_v2.png",
     category: "Exam Prep",
     date: "Jul 30, 2026",
     title: "Past Exam Practice With AI: The Strategy That's Raising Grades by 30%",
@@ -65,6 +65,7 @@ export default function Blog() {
                   src={post.image}
                   alt={post.title}
                   fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12141a] via-transparent to-transparent" />

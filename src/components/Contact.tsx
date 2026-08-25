@@ -25,6 +25,7 @@ export default function Contact() {
               src="/brain_visual.png"
               alt="AI Intelligence Brain"
               fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-contain drop-shadow-[0_0_30px_rgba(6,90,199,0.5)] z-10"
             />
           </div>
@@ -69,8 +70,8 @@ export default function Contact() {
         {/* Quick Contact Bar */}
         <div className="grid sm:grid-cols-3 gap-4 lg:gap-6">
           {[
-            { icon: Phone, label: "Phone Support", value: "+27 (0) 11 234 5678" },
-            { icon: Mail, label: "Email Address", value: "hello@getcontexted.com" },
+            { icon: Phone, label: "Phone Support", value: "(27)840482861" },
+            { icon: Mail, label: "Email Address", value: "grace.kalombo@getcontexted.com" },
             { icon: MapPin, label: "Headquarters", value: "Johannesburg, South Africa" },
           ].map((item, i) => (
             <div key={i} className="glass-card rounded-2xl p-6 flex items-center gap-5">

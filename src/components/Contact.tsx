@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
-  countryCode: z.string().default("+27"),
+  countryCode: z.string(),
   phone: z.string()
     .regex(/^\d+$/, "Phone number must contain only numbers")
     .min(9, "Phone number is too short (min 9 digits)")

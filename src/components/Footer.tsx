@@ -1,8 +1,34 @@
 "use client";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, BookOpen, Loader2, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setEmail("");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <footer className="relative pt-20 pb-8 bg-[#0a0a0c] border-t border-white/5 overflow-hidden">
       {/* Background glow */}
@@ -21,17 +47,39 @@ export default function Footer() {
             </p>
           </div>
           <div className="relative z-10 w-full md:w-[400px]">
-            <form className="relative" onSubmit={(e) => e.preventDefault()}>
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className="w-full bg-[#0a0a0c] border border-white/10 rounded-full py-4 pl-6 pr-16 text-sm text-white focus:outline-none focus:border-[#065ac7] transition-colors"
-                required
-              />
-              <button className="absolute right-2 top-2 icon-circle-btn w-10 h-10">
-                <ArrowRight size={16} className="text-white" />
-              </button>
-            </form>
+            {status === "success" ? (
+              <div className="flex items-center gap-3 bg-[#065ac7]/20 border border-[#065ac7]/50 p-4 rounded-xl text-white">
+                <CheckCircle2 className="text-[#6cb0ff]" size={20} />
+                <span className="text-sm">Thanks for subscribing!</span>
+              </div>
+            ) : (
+              <form className="relative" onSubmit={handleSubscribe}>
+                <input
+                  type="email"
+                  name="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="w-full bg-[#0a0a0c] border border-white/10 rounded-full py-4 pl-6 pr-16 text-sm text-white focus:outline-none focus:border-[#065ac7] transition-colors"
+                  required
+                  disabled={status === "loading"}
+                />
+                <button 
+                  type="submit" 
+                  disabled={status === "loading"}
+                  className="absolute right-2 top-2 icon-circle-btn w-10 h-10 disabled:opacity-70"
+                >
+                  {status === "loading" ? (
+                    <Loader2 size={16} className="text-white animate-spin" />
+                  ) : (
+                    <ArrowRight size={16} className="text-white" />
+                  )}
+                </button>
+              </form>
+            )}
+            {status === "error" && (
+              <p className="text-red-400 text-xs mt-2 ml-4">Something went wrong. Please try again.</p>
+            )}
           </div>
         </div>
 
@@ -87,10 +135,16 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-5">Quick Links</h4>
             <ul className="space-y-3">
-              {["Home", "About Us", "Features", "Pricing", "Blog"].map((link) => (
-                <li key={link}>
-                  <Link href={`#${link.toLowerCase().replace(" ", "")}`} className="text-[#5a6478] text-sm hover:text-[#6cb0ff] transition-colors">
-                    {link}
+              {[
+                { name: "Home", href: "#home" },
+                { name: "About Us", href: "#about" },
+                { name: "Features", href: "#features" },
+                { name: "Testimonials", href: "#testimonials" },
+                { name: "Blog", href: "#blog" }
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="text-[#5a6478] text-sm hover:text-[#6cb0ff] transition-colors">
+                    {link.name}
                   </Link>
                 </li>
               ))}

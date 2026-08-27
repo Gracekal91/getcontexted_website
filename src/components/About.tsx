@@ -40,10 +40,10 @@ export default function About() {
               School officers get holistic reporting — all from a single, beautifully designed
               dashboard.
             </p>
-            <Link href="#contact" id="about-learn-more" className="btn-primary">
+            <a href="https://app.getcontexted.com/" target="_blank" rel="noopener noreferrer" id="about-learn-more" className="btn-primary">
               Get Early Access
               <ArrowRight size={16} />
-            </Link>
+            </a>
           </div>
 
           {/* Right: staggered feature chips */}

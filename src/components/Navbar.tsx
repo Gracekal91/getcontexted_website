@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
-import { BookOpen, Menu, X, Zap } from "lucide-react";
+import { Menu, X, Zap } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -32,13 +33,14 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-18 py-4">
         {/* Logo */}
         <Link href="#home" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#065ac7] to-[#1d70e0] flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-all duration-300">
-            <BookOpen size={18} className="text-white" strokeWidth={2.5} />
-          </div>
-          <span className="text-xl font-bold tracking-tight">
-            <span className="text-white">Get</span>
-            <span className="gradient-text-blue">Contexted</span>
-          </span>
+          <Image 
+            src="/logo.png" 
+            alt="GetContexted Logo" 
+            width={260} 
+            height={84} 
+            className="w-auto h-[42px] md:h-[52px] transition-transform duration-300 group-hover:scale-[1.02]"
+            priority
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -58,14 +60,16 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="#contact"
+          <a
+            href="https://app.getcontexted.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             id="nav-get-started"
             className="btn-primary text-sm px-5 py-2.5"
           >
             <Zap size={14} />
             Get Started Free
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Toggle */}
@@ -97,10 +101,10 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="pt-3">
-            <Link href="#contact" className="btn-primary w-full justify-center text-sm">
+            <a href="https://app.getcontexted.com/" target="_blank" rel="noopener noreferrer" className="btn-primary w-full justify-center text-sm">
               <Zap size={14} />
               Get Started Free
-            </Link>
+            </a>
           </div>
         </div>
       </div>

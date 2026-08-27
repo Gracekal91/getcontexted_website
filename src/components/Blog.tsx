@@ -34,7 +34,7 @@ const posts = [
 
 export default function Blog() {
   return (
-    <section className="relative py-28 section-glow overflow-hidden">
+    <section id="blog" className="relative py-28 section-glow overflow-hidden">
       <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#065ac7]/6 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">

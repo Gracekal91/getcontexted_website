@@ -37,13 +37,13 @@ export default function Hero() {
         <div className="flex justify-center mb-8 animate-fade-up">
           <div className="pill-badge">
             <span className="w-2 h-2 rounded-full bg-[#1d70e0] animate-pulse" />
-            For Students &amp; Educators — Powered by Real Textbooks
+            For Students &amp; Educators - Powered by Real Textbooks
           </div>
         </div>
 
         {/* Headline */}
         <h1
-          className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.08] tracking-tight mb-6 animate-fade-up"
+          className="text-4xl sm:text-4xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.08] tracking-tight mb-6 animate-fade-up"
           style={{ animationDelay: "0.15s" }}
         >
           <span className="text-white">Learn Smarter,</span>
@@ -69,10 +69,10 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up"
           style={{ animationDelay: "0.45s" }}
         >
-          <Link href="#contact" id="hero-get-started" className="btn-primary text-base px-8 py-4">
+          <a href="https://app.getcontexted.com/" target="_blank" rel="noopener noreferrer" id="hero-get-started" className="btn-primary text-base px-8 py-4">
             Get Started Free
             <ArrowRight size={18} />
-          </Link>
+          </a>
           <Link href="#about" id="hero-learn-more" className="btn-outline text-base px-8 py-4">
             <div className="icon-circle-btn w-8 h-8">
               <Play size={12} className="text-white ml-0.5" />
